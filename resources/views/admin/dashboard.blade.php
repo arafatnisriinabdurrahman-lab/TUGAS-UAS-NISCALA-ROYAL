@@ -9,32 +9,10 @@
         <div class="card card-custom card-hover-shadow h-100">
             <div class="card-body d-flex align-items-center justify-content-between">
             <div>
-                <h6 class="card-title">Total Buku</h6>
-                <h3 class="card-value">{{ $totalBuku }}</h3>
+                <h6 class="card-title">Total Paket Pernikahan</h6>
+                <h3 class="card-value">{{ $totalPaket }}</h3>
             </div>
-            <i class="bi bi-book card-icon text-primary"></i>
-            </div>
-        </div>
-        </div>
-        <div class="col-sm-6 col-lg-3">
-        <div class="card card-custom card-hover-shadow h-100">
-            <div class="card-body d-flex align-items-center justify-content-between">
-            <div>
-                <h6 class="card-title">Buku Tersedia</h6>
-                <h3 class="card-value">{{ $bukuTersedia }}</h3>
-            </div>
-            <i class="bi bi-check-circle card-icon text-success"></i>
-            </div>
-        </div>
-        </div>
-        <div class="col-sm-6 col-lg-3">
-        <div class="card card-custom card-hover-shadow h-100">
-            <div class="card-body d-flex align-items-center justify-content-between">
-            <div>
-                <h6 class="card-title">Buku Habis</h6>
-                <h3 class="card-value">{{ $bukuHabis }}</h3>
-            </div>
-            <i class="bi bi-x-circle card-icon text-danger"></i>
+            <i class="bi bi-gem card-icon text-primary"></i>
             </div>
         </div>
         </div>
@@ -45,11 +23,32 @@
                 <h6 class="card-title">Total Kategori</h6>
                 <h3 class="card-value">{{ $totalKategori }}</h3>
             </div>
-            <i class="bi bi-tags card-icon text-info"></i>
+            <i class="bi bi-tags card-icon text-success"></i>
+            </div>
+        </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+        <div class="card card-custom card-hover-shadow h-100">
+            <div class="card-body d-flex align-items-center justify-content-between">
+            <div>
+                <h6 class="card-title">Pesanan Masuk</h6>
+                <h3 class="card-value">{{ $totalPelanggan }}</h3>
+            </div>
+            <i class="bi bi-calendar-check card-icon text-danger"></i>
+            </div>
+        </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+        <div class="card card-custom card-hover-shadow h-100">
+            <div class="card-body d-flex align-items-center justify-content-between">
+            <div>
+                <h6 class="card-title">Total Pengguna</h6>
+                <h3 class="card-value">{{ $totalPengguna }}</h3>
+            </div>
+            <i class="bi bi-people card-icon text-info"></i>
             </div>
         </div>
         </div>
     
     </div>
 @endsection
-

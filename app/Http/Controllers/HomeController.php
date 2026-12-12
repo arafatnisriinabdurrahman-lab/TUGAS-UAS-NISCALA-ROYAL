@@ -2,20 +2,23 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Buku;
+use App\Models\Kategori;
+use App\Models\PaketPernikahan;
 
 class HomeController extends Controller
 {
-    public function beranda()
+    public function home()
     {
-        return view('user.home');
+        $pakets = PaketPernikahan::with('kategori')->latest()->take(3)->get();
+        return view('user.home', compact('pakets'));
     }
 
-    public function katalogBuku()
+    public function katalogPaket()
     {
-        // Buku terbaru tampil paling atas
-        $buku = Buku::with('kategori')->latest()->get();
 
-        return view('user.buku.katalog', compact('buku'));
+    $pakets = PaketPernikahan::with('kategori')->latest()->get();
+    $kategoris = Kategori::all();
+    return view('user.katalog', compact('pakets', 'kategoris'));
+
     }
 }

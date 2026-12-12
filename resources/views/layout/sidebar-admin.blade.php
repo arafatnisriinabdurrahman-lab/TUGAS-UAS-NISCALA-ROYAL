@@ -1,12 +1,13 @@
-  <!-- ==========================================
+<!-- ==========================================
          START: Sidebar Component
          Highly polished, dark-green sticky navigation
          ========================================== -->
-  <div class="sidebar-wrapper" id="sidebar">
+  <div class="sidebar-wrapper" id="sidebar" >
     <!-- Brand Logo / Identity -->
     <a href="{{ route('admin.dashboard') }}" class="sidebar-brand">
-      <i class="bi bi-asterisk"></i>
-      <span>Admin SiPerdu</span>
+      <img src="{{ asset('assetsAdmin/images/niscala.png') }}" alt="Logo Niscala Royal"
+      style="width: 75px; height: 75px; object-fit: contain;"> 
+      <span>Admin Niscala Royal</span>
     </a>
 
     <!-- Navigation Menu -->
@@ -24,14 +25,52 @@
           </li>
         </ul>
 
-        <!-- data buku -->
+        <!-- data paket -->
         <ul class="sidebar-menu-list">
           <li class="sidebar-menu-item">
-            <a href="{{ route('admin.buku.index') }}"
-              class="sidebar-menu-link {{ request()->routeIs('admin.buku.*') ? 'active' : '' }}"
-              id="menu-buku" title="Data Buku">
-                <i class="bi bi-book"></i>
-                <span>Data Buku</span>
+            <a href="{{ route('admin.paket.index') }}"
+              class="sidebar-menu-link {{ request()->routeIs('admin.paket.*') ? 'active' : '' }}"
+              id="menu-paket" title="Data Paket">
+                <i class="bi bi-gem"></i>
+                <span>Data Paket</span>
+            </a>
+          </li>
+        </ul>
+
+        <!-- data kategori -->
+        @if (Route::has('admin.kategori.index'))
+        <ul class="sidebar-menu-list">
+          <li class="sidebar-menu-item">
+            <a href="{{ route('admin.kategori.index') }}"
+              class="sidebar-menu-link {{ request()->routeIs('admin.kategori.*') ? 'active' : '' }}"
+              id="menu-kategori" title="Data Kategori">
+                <i class="bi bi-tags"></i>
+                <span>Data Kategori</span>
+            </a>
+          </li>
+        </ul>
+        @endif
+
+        <!-- data pemesanan -->
+        <ul class="sidebar-menu-list">
+          <li class="sidebar-menu-item">
+            <a href="{{ route('admin.booking.index') }}"
+              class="sidebar-menu-link {{ request()->routeIs('admin.booking.*') ? 'active' : '' }}"
+              id="menu-booking" title="Data Pemesanan">
+                <i class="bi bi-calendar-check"></i>
+                <span>Data Pemesanan</span>
+            </a>
+          </li>
+        </ul>
+
+        <!-- data pengguna -->
+        <ul class="sidebar-menu-list">
+          <li class="sidebar-menu-item">
+            <a href="{{ route('admin.users.index') }}"
+              class="sidebar-menu-link {{ request()->routeIs('admin.users.*') ? 'active' : '' }}"
+              id="menu-users" title="Data Pengguna">
+                <i class="bi bi-people"></i>
+                <span>Data Pengguna</span>
             </a>
           </li>
         </ul>

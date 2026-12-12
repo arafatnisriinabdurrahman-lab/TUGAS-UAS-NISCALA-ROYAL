@@ -1,14 +1,14 @@
 @extends('layout.admin')
  
-@section('title', 'Data Buku')
-@section('subtitle', 'Data-data buku yang tersedia di perpustakaan')
+@section('title', 'Data Paket Pernikahan')
+@section('subtitle', 'Data-data paket pernikahan yang tersedia di Niscala Royal')
  
 @section('content')
   @include('admin._alert')
  
   <div class="d-flex justify-content-end mb-3">
-    <a href="{{ route('admin.buku.create') }}" class="btn-custom btn-custom-primary">
-      <i class="bi bi-plus-lg"></i> Tambah Buku
+    <a href="{{ route('admin.paket.create') }}" class="btn-custom btn-custom-primary">
+      <i class="bi bi-plus-lg"></i> Tambah Paket
     </a>
   </div>
  
@@ -18,43 +18,41 @@
         <thead>
           <tr>
             <th>No</th>
-            <th>Judul</th>
-            <th>Penulis</th>
+            <th>Nama Paket</th>
             <th>Kategori</th>
-            <th>Tahun</th>
-            <th>Stok</th>
-            <th>Status</th>
+            <th>Harga</th>
+            <th>Deskripsi</th>
+            <th>Gambar</th>
             <th class="text-center">Aksi</th>
           </tr>
         </thead>
         <tbody>
-          @forelse ($buku as $item)
+          @forelse ($pakets as $item)
             <tr>
               <td>{{ $loop->iteration }}</td>
-              <td class="table-product-name">{{ $item->judul }}</td>
-              <td>{{ $item->penulis }}</td>
-              <td>{{ $item->kategori->nama_kategori }}</td>
-              <td>{{ $item->tahun_terbit }}</td>
-              <td>{{ $item->stok }}</td>
+              <td class="table-product-name">{{ $item->nama_paket }}</td>
+              <td>{{ $item->kategori->nama_kategori ?? '-' }}</td>
+              <td>Rp {{ number_format($item->harga, 0, ',', '.') }}</td>
+              <td>{{ Str::limit($item->deskripsi, 60) }}</td>
               <td>
-                @if ($item->stok > 0)
-                  <span class="badge-table success">Tersedia</span>
+                @if ($item->gambar)
+                  <span class="badge-table success">Ada Gambar</span>
                 @else
-                  <span class="badge-table failed">Habis</span>
+                  <span class="badge-table failed">Belum Ada</span>
                 @endif
               </td>
               <td>
                 <div class="d-flex justify-content-center gap-2">
-                  <a href="{{ route('admin.buku.show', $item) }}"
+                  <a href="{{ route('admin.paket.show', $item) }}"
                      class="btn-custom btn-custom-primary btn-custom-sm">
                     <i class="bi bi-eye"></i> Detail
                   </a>
-                  <a href="{{ route('admin.buku.edit', $item) }}"
+                  <a href="{{ route('admin.paket.edit', $item) }}"
                      class="btn-custom btn-custom-warning btn-custom-sm">
                     <i class="bi bi-pencil"></i> Edit
                   </a>
-                  <form action="{{ route('admin.buku.destroy', $item) }}" method="POST"
-                        onsubmit="return confirm('Hapus buku ini?')">
+                  <form action="{{ route('admin.paket.destroy', $item) }}" method="POST"
+                        onsubmit="return confirm('Hapus paket pernikahan ini?')">
                     @csrf
                     @method('DELETE')
                     <button type="submit" class="btn-custom btn-custom-danger btn-custom-sm">
@@ -66,7 +64,7 @@
             </tr>
           @empty
             <tr>
-              <td colspan="8" class="text-center">Belum ada data buku.</td>
+              <td colspan="7" class="text-center">Belum ada data paket pernikahan.</td>
             </tr>
           @endforelse
         </tbody>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 
 	<head>
 		<!-- Meta -->
@@ -7,10 +7,10 @@
 		<meta http-equiv="X-UA-Compatible" content="IE=edge">
 		<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 		<!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
-		<meta name="description" content="Sistem Perpustakaan Terpadu">
-		<meta name="keywords" content="perpustakaan, buku, katalog, peminjaman, siperdu">		
+		<meta name="description" content="Niscala Royal Wedding Organizer - Layanan Perencanaan dan Paket Pernikahan Eksklusif">
+		<meta name="keywords" content="wedding organizer, paket pernikahan, niscala royal, dekorasi pernikahan, reservasi wedding">		
 		<!-- SITE TITLE -->
-		<title>@yield('title', 'Sistem Perpustakaan Terpadu')</title>			
+		<title>@yield('title', 'Niscala Royal Wedding Organizer')</title>			
 		<!-- Latest Bootstrap min CSS -->
 		<link rel="stylesheet" href="{{ asset('assetsUser/bootstrap/css/bootstrap.min.css') }}">		
 		<!-- Google Font -->
@@ -48,7 +48,7 @@
 				<div class="row">
 					<div class="col-20 align-self-center">
 						<div class="site-logo">
-							<a href="{{ route('user.beranda') }}"><img src="{{ asset('assetsUser/img/logo.png') }}" alt="Logo"></a>          				
+							<a href="{{ route('user.beranda') }}" class="fw-bold fs-4 text-dark text-decoration-none">Niscala Royal</a>          				
 						</div>
 					</div><!--- END Col -->
 					
@@ -56,7 +56,12 @@
 						<nav id="main-menu">
 							<ul>							  
 								<li><a href="{{ route('user.beranda') }}">Home</a></li>
-								<li><a href="{{ route('user.katalog-buku') }}">Katalog Buku</a></li>
+								<li><a href="{{ route('user.katalog-paket') }}">Katalog Paket</a></li>
+								@auth
+									@if (!Auth::user()->isAdmin() && Route::has('user.riwayat'))
+										<li><a href="{{ route('user.riwayat') }}">Pesanan Saya</a></li>
+									@endif
+								@endauth
 							</ul>
 						</nav>
 					</div><!--- END Col -->
@@ -86,7 +91,7 @@
 					
 					<ul class="mobile_menu">
 					<li><a href="{{ route('user.beranda') }}">Home</a></li>
-					<li><a href="{{ route('user.katalog-buku') }}">Katalog Buku</a></li>
+					<li><a href="{{ route('user.katalog-paket') }}">Katalog Paket</a></li>
 					@guest
 						<li><a href="{{ route('login') }}">Sign In</a></li>
 						<li><a href="{{ route('register') }}">Sign Up</a></li>
@@ -94,6 +99,8 @@
 					@auth
 						@if (Auth::user()->isAdmin())
 						<li><a href="{{ route('admin.dashboard') }}">Admin</a></li>
+						@elseif (Route::has('user.riwayat'))
+						<li><a href="{{ route('user.riwayat') }}">Pesanan Saya</a></li>
 						@endif
 						<li>
 						<form action="{{ route('logout') }}" method="POST">
@@ -119,8 +126,7 @@
 				<div class="row">						
 					<div class="col-lg-3 col-sm-6 col-xs-12">
 						<div class="single_footer">
-							<a href="{{ route('user.beranda') }}"><img src="{{ asset('assetsUser/img/logo.png') }}" alt="Logo"></a>         
-							<p>Sistem Perpustakaan Terpadu untuk memudahkan pencarian dan peminjaman koleksi buku.</p>
+							<a href="{{ route('user.beranda') }}" class="fw-bold fs-4 text-dark text-decoration-none d-inline-block mb-3">Niscala Royal</a>         
 							<div class="social_profile">
 								<ul>
 									<li><a class="f_facebook" href="#"><i class="fa-solid fa-x"></i></a></li>
@@ -136,10 +142,12 @@
 							<h4>Navigasi</h4>
 							<ul>
 								<li><a href="{{ route('user.beranda') }}">Home</a></li>
-								<li><a href="{{ route('user.katalog-buku') }}">Katalog Buku</a></li>
+								<li><a href="{{ route('user.katalog-paket') }}">Katalog Paket</a></li>
 								@auth
 									@if (Auth::user()->isAdmin())
 										<li><a href="{{ route('admin.dashboard') }}">Admin</a></li>
+									@elseif (Route::has('user.riwayat'))
+										<li><a href="{{ route('user.riwayat') }}">Pesanan Saya</a></li>
 									@endif
 								@endauth
 							</ul>
@@ -147,12 +155,12 @@
 					</div><!--- END COL -->	
 					<div class="col-lg-2 col-sm-6 col-xs-12">
 						<div class="single_footer">
-							<h4>Kategori Buku</h4>
+							<h4>Kategori Tema</h4>
 							<ul>
-								<li><a href="#">Fiksi & Novel</a></li>
-								<li><a href="#">Sains & Teknologi</a></li>
-								<li><a href="#">Sejarah</a></li>
-								<li><a href="#">Pengembangan Diri</a></li>
+								<li><a href="{{ route('user.katalog-paket') }}">Royal & Luxury</a></li>
+								<li><a href="{{ route('user.katalog-paket') }}">Adat Nusantara</a></li>
+								<li><a href="{{ route('user.katalog-paket') }}">Intimate Garden</a></li>
+								<li><a href="{{ route('user.katalog-paket') }}">Modern Minimalis</a></li>
 							</ul>
 						</div>
 					</div><!--- END COL -->
@@ -161,7 +169,7 @@
 							<h4>Info Kontak</h4>
 							<div class="sf_contact">
 								<span class="ti-map"></span>
-								<p>Jl. Perpustakaan No. 1, Indonesia</p>
+								<p>Jl. Kencana Royal No. 88, Bandung, Indonesia</p>
 							</div>
 							<div class="sf_contact">
 								<span class="ti-mobile"></span>
@@ -169,14 +177,14 @@
 							</div>
 							<div class="sf_contact">
 								<span class="ti-email"></span>
-								<p>info@perpustakaan.id</p>
+								<p>hello@niscalaroyal.id</p>
 							</div>
 						</div>
 					</div><!--- END COL -->						
 					<div class="col-lg-2 col-sm-6 col-xs-12">
 						<div class="single_footer">
 							<h4>Download App</h4>
-							<p>Unduh aplikasi perpustakaan di Play Store dan App Store.</p>
+							<p>Pantau jadwal konsultasi dan reservasi paket pernikahan langsung dari ponsel Anda.</p>
 							<a href="#"><img src="{{ asset('assetsUser/img/google-play.jpg') }}" class="foot_img" alt=""></a>  
 							<a href="#"><img src="{{ asset('assetsUser/img/app-store.jpg') }}" class="foot_img" alt=""></a>  
 						</div>
@@ -189,7 +197,7 @@
 		<!-- START FOOTER COPYRIGHT -->	
 		<div class="foot_copy">
 			<div class="footer_copyright">
-				<p>&copy; 2026 Sistem Perpustakaan Terpadu. All Rights Reserved.</p>
+				<p>&copy; 2026 Niscala Royal Wedding Organizer. All Rights Reserved.</p>
 			</div>	
 		</div>
 		<!-- END FOOTER COPYRIGHT -->	

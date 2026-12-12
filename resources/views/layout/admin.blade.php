@@ -4,11 +4,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin Sistem Perpustakaan Terpadu</title>
+  <title>@yield('title', 'Dashboard') - Admin Niscala Royal</title>
 
   <!-- SEO Optimization -->
-  <meta name="description" content="Admin Sistem Perpustakaan Terpadu">
-  <meta name="author" content="Admin SiPerdu">
+  <meta name="description" content="Admin Niscala Royal Wedding Organizer">
+  <meta name="author" content="Admin Niscala Royal">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="{{asset ('assetsAdmin/images/favicon.ico')}}">
@@ -69,7 +69,7 @@
 
       <!-- Mid navbar: search pill -->
       <div class="navbar-search-wrapper">
-        <input type="text" class="navbar-search-input" placeholder="Search anything in Spark..." id="main-search">
+        <input type="text" class="navbar-search-input" placeholder="Cari di Admin Niscala Royal..." id="main-search">
         <button class="navbar-search-btn" aria-label="Search">
           <i class="bi bi-search"></i>
         </button>
@@ -140,22 +140,22 @@
             <i class="bi bi-chevron-down navbar-profile-caret"></i>
           </button>
           <ul class="dropdown-menu dropdown-menu-end dropdown-menu-profile" aria-labelledby="profile-dropdown">
-  <li class="dropdown-header">Halo, {{ Auth::user()->name }}</li>
-  <li><a class="dropdown-item" href="{{ route('profile.edit') }}"><i class="bi bi-person"></i> Profil Saya</a></li>
-  <li><a class="dropdown-item" href="{{ route('user.beranda') }}"><i class="bi bi-house"></i> Lihat Website</a></li>
-  <li>
-    <hr class="dropdown-divider">
-  </li>
-  <li>
-    <form action="{{ route('logout') }}" method="POST">
-      @csrf
-      <a class="dropdown-item text-danger" href="{{ route('logout') }}"
-         onclick="event.preventDefault(); this.closest('form').submit();">
-        <i class="bi bi-box-arrow-right"></i> Logout
-      </a>
-    </form>
-  </li>
-</ul>
+            <li class="dropdown-header">Halo, {{ Auth::user()->name }}</li>
+            <li><a class="dropdown-item" href="{{ route('profile.edit') }}"><i class="bi bi-person"></i> Profil Saya</a></li>
+            <li><a class="dropdown-item" href="{{ route('user.beranda') }}"><i class="bi bi-house"></i> Lihat Website</a></li>
+            <li>
+              <hr class="dropdown-divider">
+            </li>
+            <li>
+              <form action="{{ route('logout') }}" method="POST">
+                @csrf
+                <a class="dropdown-item text-danger" href="{{ route('logout') }}"
+                  onclick="event.preventDefault(); this.closest('form').submit();">
+                  <i class="bi bi-box-arrow-right"></i> Logout
+                </a>
+              </form>
+            </li>
+          </ul>
         </div>
       </div>
     </header>
@@ -180,12 +180,10 @@
     <footer class="footer-custom">
       <div class="footer-left">
         <span class="footer-logo">
-          <i class="bi bi-asterisk"></i> Spark Admin
+          <i class="bi bi-gem"></i> Admin Niscala Royal
         </span>
         <span class="footer-separator">|</span>
-        <span class="footer-copy">&copy; 2026 Made with <i class="bi bi-heart-fill text-danger footer-heart"></i> by<a
-            href="https://sparkadminpro.gumroad.com/" target="_blank">Spark Admin</a>• Distributed by <a
-            href="https://www.themewagon.com/" target="_blank">ThemeWagon</a> </span>
+        <span class="footer-copy">&copy; 2026 Niscala Royal Wedding Organizer</span>
       </div>
       <div class="footer-right">
         <ul class="footer-links">
